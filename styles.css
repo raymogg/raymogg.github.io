@@ -29,6 +29,182 @@ header {
     margin-bottom: 1rem;
 }
 
+/* Site header: name on the left, primary nav on the right */
+.site-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 3.5rem;
+}
+
+.site-name {
+    font-weight: 600;
+    color: #222;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.site-nav a {
+    color: #666;
+    text-decoration: none;
+    text-underline-offset: 6px;
+}
+
+.site-nav a:hover {
+    color: #222;
+}
+
+.site-nav a[aria-current] {
+    color: #222;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+}
+
+/* Projects: tile grid */
+.tiles {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.75rem 2rem;
+}
+
+.content .tile p {
+    margin-bottom: 0;
+}
+
+.tile a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.tile img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid #e6e4dd;
+    transition: opacity 0.15s ease;
+}
+
+.tile a:hover img {
+    opacity: 0.85;
+}
+
+.tile-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 0.85rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #222;
+}
+
+.tile a:hover .tile-title span:first-child {
+    text-decoration: underline;
+    text-decoration-color: #222;
+    text-underline-offset: 3px;
+}
+
+.tile-year {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: #888;
+    font-variant-numeric: tabular-nums;
+}
+
+.tile-desc {
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: 0.3rem;
+}
+
+.tile-tags {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 0.4rem;
+}
+
+@media (max-width: 600px) {
+    .tiles {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+}
+
+/* Writing: post index */
+.posts {
+    list-style: none;
+}
+
+.posts li {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    margin-bottom: 1rem;
+}
+
+.posts time {
+    flex: 0 0 7.5rem;
+    color: #888;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.posts a {
+    color: #222;
+    text-decoration: underline;
+    text-decoration-color: #ccc;
+    text-underline-offset: 3px;
+}
+
+.posts a:hover {
+    text-decoration-color: #222;
+}
+
+.posts .meta {
+    display: block;
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: 0.2rem;
+}
+
+/* Shown only while the post list is empty */
+.posts-empty {
+    color: #888;
+}
+
+.posts:has(li) + .posts-empty {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .posts li {
+        display: block;
+    }
+
+    .posts time {
+        display: block;
+        font-size: 0.9rem;
+    }
+}
+
+/* Writing: a single post */
+.post-meta {
+    color: #888;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+}
+
 /* One weight for every heading; size and colour carry the hierarchy */
 h1,
 h2,
@@ -239,6 +415,14 @@ footer {
 
     .links {
         gap: 2rem;
+    }
+
+    .site-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .site-nav {
+        gap: 1.1rem;
     }
 }
 
