@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-training is the new frontier — raymogg.com</title>
+    <meta name="description" content="Why frontier compute is shifting to post-training, the three open problems that matter, and why I started Satori Labs.">
+    <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-name" href="../../">Raymond Mogg</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="../../">Home</a>
+            <a href="../../projects/">Projects</a>
+            <a href="../" aria-current="true">Writing</a>
+            <a href="../../cv/">CV</a>
+        </nav>
+    </header>
+    <main>
+        <article class="content">
+            <header>
+                <h1>Post-training is the new frontier</h1>
+                <p class="post-meta"><time datetime="2026-12-01">1 December 2026</time></p>
+            </header>
+
+            <p>
+                Frontier labs have been spending less of their total compute on pre-training and more on post-training. <a href="https://newsletter.semianalysis.com/p/long-live-the-short-king-why-4-hi" target="_blank" rel="noopener noreferrer">SemiAnalysis</a> estimates that only 7% of combined compute at OpenAI and Anthropic will go to pre-training by the end of 2026, with over half the compute resources going to post-training and RL.
+            </p>
+
+            <figure>
+                <img src="semianalysis-compute-share.png" alt="Stacked bar chart from SemiAnalysis showing Anthropic and OpenAI combined compute share from 1Q24 to 4Q26E: pre-training drops from 67% to 7%, post-training and RL rises to 55%, and inference holds around 38%." width="1200" height="752" loading="lazy" decoding="async">
+                <figcaption>
+                    Share of combined Anthropic and OpenAI compute capacity by workload from 1Q24 to 4Q26E. Source: <a href="https://newsletter.semianalysis.com/p/long-live-the-short-king-why-4-hi" target="_blank" rel="noopener noreferrer">SemiAnalysis</a>.
+                </figcaption>
+            </figure>
+
+            <p>
+                This perhaps isn&rsquo;t too surprising. Current frontier models are extremely good. It would not be controversial to say they are well past superhuman-level intelligence in specific, verifiable domains that the frontier labs have committed resources to, such as coding, math and general chat. However, while superhuman in specific domains, these models still fall short in many areas, even at seemingly simple general tasks. This is what is known as spiky intelligence.
+            </p>
+
+            <p>
+                Post-training is the answer to getting more out of these systems, allowing you to align their behaviour with your goals, train on proprietary data and get increased performance across a broader range of domains. Critically, these methods allow anyone to train models for their own workflows and tasks. Currently the frontier labs are deciding what domains are worth investing compute in, and steering models to be good in these areas. It doesn&rsquo;t have to be this way.
+            </p>
+
+            <p>
+                With the recent advancements in open-weight models, anyone can build off a pre-trained base such as Alibaba&rsquo;s Qwen or Moonshot&rsquo;s Kimi family of models. With a small amount of compute resources and technical know-how, individuals and companies can fine-tune models to perform extremely well on the tasks they care about.
+            </p>
+
+            <p>
+                So if the open-weight models are so good, why can&rsquo;t they just post-train themselves for tasks you care about? If you spend time amongst any AI-forward community, you will hear talk of recursive self-improvement (RSI), AI systems being able to train and post-train themselves. We even have benchmarks like <a href="https://posttrainbench.com/" target="_blank" rel="noopener noreferrer">PostTrainBench</a> that track how good these models are getting at this task. Both proprietary and open-weight models are slowly getting better at post-training, but they are not yet at the level where you can describe the task you want to post-train for, point them at it, and step away. On harder reasoning tasks such as AIME 2025, models score less than half of the instruct baselines.
+            </p>
+
+            <figure>
+                <img src="posttrainbench-leaderboard.png" alt="PostTrainBench v1.2 leaderboard showing average benchmark performance across four base models and six weighted benchmarks for frontier CLI agents compared against base models and official instruct models." loading="lazy" decoding="async">
+                <figcaption>
+                    The <a href="https://posttrainbench.com/" target="_blank" rel="noopener noreferrer">PostTrainBench</a> v1.2 leaderboard (December 2026), measuring how well frontier CLI agents post-train base models given 10 hours on a single H100 GPU.
+                </figcaption>
+            </figure>
+
+            <p>
+                There is plenty of research and engineering work to be done to get to a world where anyone can post-train their own model for their own task, and get powerful open intelligence at their fingertips. Critically, enabling people to post-train their own models massively increases the surface area of what is possible with these models. We would no longer need to rely on frontier labs being incentivised to steer a model towards a specific task &mdash; if you want it, you can get a model to do it. This makes post-training one of the most exciting and impactful areas of ML research.
+            </p>
+
+            <p>
+                So what should you focus on? There are a few key challenges in the post-training world that I think require attention:
+            </p>
+
+            <ol>
+                <li>
+                    <strong>Personal Models &amp; Ownership:</strong> As we move towards personal models, model ownership is a key area of focus. More and more companies and individuals are beginning to care about their data. The more you use a model, interact with it and feed it data, the more it should improve. That signal shouldn&rsquo;t just be discarded. And you should have some ownership over the resulting model.
+                </li>
+                <li>
+                    <strong>Synthetic Data &amp; Environments:</strong> Post-training still requires a lot of data. A promising path forward is generating synthetic data or simulated training environments, but ensuring these are realistic and train &ldquo;the right&rdquo; task remains a challenge.
+                </li>
+                <li>
+                    <strong>Continual Learning:</strong> The current method of teaching a model through skills, context and memory can be quite fragile. Updating weights from a model&rsquo;s own experience, and from only a limited number of trajectories, remains one of the highest-value challenges in further improving these systems.
+                </li>
+            </ol>
+
+            <p>
+                Tackling these three problems will give us a future where individuals can create models that work alongside them and learn with them. Every person has a unique way of thinking and working, and we should ensure we capture that and give them ownership over it. By taking this approach we can avoid a monoculture of thought and allow individualism to keep flourishing.
+            </p>
+
+            <p>
+                I&rsquo;ve started <a href="https://satorilabs.xyz" target="_blank" rel="noopener noreferrer">Satori Labs</a> to focus on these problems. If these areas excite you, or you are interested in collaborating, please reach out either on Twitter (<a href="https://x.com/raymogg" target="_blank" rel="noopener noreferrer">@raymogg</a>) or by email to ray at satorilabs dot xyz.
+            </p>
+        </article>
+    </main>
+
+    <footer>
+        <nav class="links">
+            <a href="https://www.linkedin.com/in/raymogg/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+                    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-.95 1.83-1.95 3.76-1.95C21.6 8.69 23 11.06 23 14.53V21h-4v-5.74c0-1.37-.02-3.13-1.94-3.13-1.94 0-2.24 1.49-2.24 3.03V21h-4V9z"/>
+                </svg>
+            </a>
+            <a href="https://github.com/raymogg" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+                    <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.02 11.02 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.2.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>
+                </svg>
+            </a>
+            <a href="https://x.com/raymogg" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                <svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+                    <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.82l4.71 6.23 5.46-6.23zm-1.16 17.52h1.83L7.08 4.13H5.11l11.97 15.64z"/>
+                </svg>
+            </a>
+        </nav>
+    </footer>
+</body>
+</html>
