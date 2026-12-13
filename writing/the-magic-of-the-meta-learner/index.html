@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The magic of the meta-learner — raymogg.com</title>
+    <meta name="description" content="When agents build their own environments, harnesses, and interfaces.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The magic of the meta-learner">
+    <meta property="og:description" content="When agents build their own environments, harnesses, and interfaces.">
+    <meta property="og:url" content="https://raymogg.com/writing/the-magic-of-the-meta-learner/">
+    <meta property="og:image" content="https://raymogg.com/writing/the-magic-of-the-meta-learner/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@raymogg">
+    <meta name="twitter:title" content="The magic of the meta-learner">
+    <meta name="twitter:description" content="When agents build their own environments, harnesses, and interfaces.">
+    <meta name="twitter:image" content="https://raymogg.com/writing/the-magic-of-the-meta-learner/og-card.png">
+    <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-name" href="../../">Raymond Mogg</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="../../">Home</a>
+            <a href="../../projects/">Projects</a>
+            <a href="../" aria-current="true">Writing</a>
+            <a href="../../cv/">CV</a>
+        </nav>
+    </header>
+    <main>
+        <article class="content">
+            <header>
+                <h1>The magic of the meta-learner</h1>
+                <p class="post-meta"><time datetime="2026-12-13">13 December 2026</time></p>
+            </header>
+
+            <p>
+                The way we interact with LLMs, or more complex multi-agent systems, has evolved as these systems continue to get more advanced. We started with a simple web interface for chat (the ChatGPT moment). We then moved to apps or CLI-based agentic harnesses that bundle tool calls, memory, context and file management into one convenient system. Now we have complex multi-agent management systems, each often tailored to how a specific individual or business works with their swarm of agents. Most of these systems have rules enforced by their human creators &mdash; guardrails, forced tools, a way of communicating.
+            </p>
+
+            <p>
+                However we&rsquo;ve been making a critical mistake, much like the bitter lesson. Frontier agents actually perform better with less scaffolding in place, and the agents themselves are <a href="https://arxiv.org/html/2603.28052v1" target="_blank" rel="noopener noreferrer">better at constructing their own harnesses</a>. Both <a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener noreferrer">Anthropic</a> and <a href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noopener noreferrer">Microsoft</a> recently published research supporting this claim. We are getting in the agents&rsquo; way.
+            </p>
+
+            <p>
+                So what happens when code is cheap to produce and agents are good at producing these systems for themselves? Traditional interfaces <strong>die</strong>. Instead agents will produce their own setup for any task we ask of them. They will optimise for the task, build environments to learn the task in (using RL or an RL-like approach), create harnesses to effectively interact with their environment and communicate amongst themselves, and produce interfaces on demand for us to interact with them.
+            </p>
+
+            <figure>
+                <img src="meta-learner-diagram.png" alt="Technical architecture diagram showing a human providing a task to a meta-learner, which dynamically builds an RL environment, an agent harness, and a custom on-demand interface, with RL updates and reward feeding back to the meta-learner and the custom interface looping back to the human." width="1344" height="756" loading="lazy" decoding="async">
+                <figcaption>
+                    A meta-learner constructing its own setup on demand: building an RL environment to learn the task, an agent harness to interact and coordinate, and a custom interface for the human to steer as much or as little as they choose.
+                </figcaption>
+            </figure>
+
+            <p>
+                I&rsquo;ll refer to this concept as a meta-learner (aka a G&ouml;del Machine), although this is a somewhat overloaded term. I believe that meta-learners are not a sufficient condition for RSI, however they are likely one of the ingredients to RSI (this point probably needs an entire post to itself). Learning a given task requires defining the reward, the environment to learn in and training for that task. While current systems show promise executing this on well-defined tasks (and even <a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities" target="_blank" rel="noopener noreferrer">accelerating AI research itself</a>), true RSI would require closing this loop and enabling the meta-learner to continuously learn without its capability hitting a plateau on a very undefined and open-ended task (improving its meta-learning ability &mdash; aka learning<sup>3</sup>). The <a href="https://inherentlabs.ai/" target="_blank" rel="noopener noreferrer">Inherent</a> team made this point very succinctly in their <a href="https://inherentlabs.ai/research/waiting-for-godel" target="_blank" rel="noopener noreferrer">research on RSI evaluation</a>: &ldquo;AI systems can improve rapidly at tasks with verifiable rewards, but struggle to choose promising research directions or interpret inconclusive results. If these skills are critical to RSI, task performance increases while bottlenecks remain.&rdquo; There may be more to self-improvement than just improving at specific verifiable tasks.
+            </p>
+
+            <figure>
+                <img src="meta-learner-vs-rsi.png" alt="Side-by-side conceptual diagram comparing a Meta-Learner (learning squared), where the inner task RL loop and meta-learning loop are closed on verifiable tasks while the outermost loop remains open and human-directed, against an RSI Learner (learning cubed), where a third outermost self-improvement loop closes to choose research directions, interpret messy results, and update its own learning algorithm." width="1344" height="756" loading="lazy" decoding="async">
+                <figcaption>
+                    A meta-learner (learning<sup>2</sup>) closes the loop on building environments and learning verifiable tasks, while true RSI (learning<sup>3</sup>) requires closing the outermost open-ended loop &mdash; choosing research directions and improving its own learning algorithm.
+                </figcaption>
+            </figure>
+
+            <p>
+                Currently there are many open areas of research on the road to achieving a true meta-learner such as catastrophic forgetting, data-efficient methods, synthetic data generation and improved online / continual learning methods (all of which I touched on in <a href="../post-training-is-the-new-frontier/">my last post</a>). With the current pace of development it seems likely that we achieve meta-learner-like systems in the next 12&ndash;18 months either by making progress on some of the above using improved AI systems or designing entirely new ways to avoid these issues. I would love to hear if you disagree.
+            </p>
+
+            <p>
+                The big winners from this process will be the teams that not only know how to produce RL environments and data, but are able to synthesise that process into a system that can be learned &mdash; which isn&rsquo;t solved from research in isolation. These teams will need access to mass amounts of compute to both train the meta-learner, and enable them to learn. The real world is messy so designing a system like this will require lots of real-world data and experience. Any team that is able to effectively create a meta-learner will be able to produce user experiences that many of us haven&rsquo;t even begun to imagine. <strong>Just like magic</strong>.
+            </p>
+
+            <p>
+                Imagine a world where a single prompt allows an agent to take mundane work off your plate, execute on it effectively and get better at the task as it works on it. Models will be built for you, on the fly, by meta-learners. Interfaces will be created and evolve as you use them. Humans can choose how much or how little they should be in the loop. In its ideal final form, this system will be much more than just your second brain or helpful assistant. It will know how you work, and how it can best learn to work alongside you.
+            </p>
+
+            <figure>
+                <img src="meta-learner-workflow.gif" alt="Three-stage animated walkthrough for autonomous biotech enzyme discovery: a single prompt with 30 wet-lab assays zooms out into a cloud training loop generating synthetic variants, running biophysics RL rollouts, and converging training loss, then reveals a custom Enzyme Discovery Studio interface with a stability-vs-activity Pareto landscape and one-click wet-lab experiment queuing." width="1000" height="560" loading="lazy" decoding="async">
+            </figure>
+        </article>
+    </main>
+
+    <footer>
+        <nav class="links">
+            <a href="https://www.linkedin.com/in/raymogg/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+                    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-.95 1.83-1.95 3.76-1.95C21.6 8.69 23 11.06 23 14.53V21h-4v-5.74c0-1.37-.02-3.13-1.94-3.13-1.94 0-2.24 1.49-2.24 3.03V21h-4V9z"/>
+                </svg>
+            </a>
+            <a href="https://github.com/raymogg" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+                    <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.02 11.02 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.2.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>
+                </svg>
+            </a>
+            <a href="https://x.com/raymogg" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                <svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+                    <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.82l4.71 6.23 5.46-6.23zm-1.16 17.52h1.83L7.08 4.13H5.11l11.97 15.64z"/>
+                </svg>
+            </a>
+        </nav>
+    </footer>
+</body>
+</html>
