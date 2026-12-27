@@ -11,12 +11,11 @@ projects/covers/           16:10 cover images for the tiles
 projects/<slug>/           Project write-ups (e.g. foragers-world)
 writing/index.html         Writing: post list
 writing/_template/         Starting point for a new post (not published)
-cv/                        CV page + PDF
 styles.css                 Shared stylesheet
 tools/make_covers.py       Generates the project cover SVGs
 ```
 
-Every page carries the same top nav (Home / Projects / Writing / CV). Links are
+Every page carries the same top nav (Home / Projects / Writing). Links are
 relative, so pages one folder deep use `../` and two deep use `../../`.
 
 ## Adding a post
